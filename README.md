@@ -1,6 +1,6 @@
 # park2d-avp
 
-**An Efficient Indoor Parking Space 2D Allocation System with Driverless Vehicle Control based on Deep Learning**
+> **An Efficient Indoor Parking Space 2D Allocation System with Driverless Vehicle Control based on Deep Learning**
 
 An autonomous valet parking (AVP) simulation that allocates an indoor parking bay to a driverless vehicle and then drives the vehicle into it, using a deep-learning model for both bay allocation and motion control.
 
@@ -48,8 +48,6 @@ Existing work already covers vacant-space detection, global planning (A*, Dijkst
 
 ## Group
 
-- Dommy
-- George
-- Nicole
-
-Teacher: Mr Bashir
+- [Dommy](https://github.com/LinDamaaa)
+- [George](https://github.com/GeorgeXiong24)
+- [Nicole](https://github.com/Nicole6311)
