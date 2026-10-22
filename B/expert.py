@@ -20,7 +20,7 @@ from .common import (
     Lot,
     State,
     Vehicle,
-    encode_op,
+    make_op,
     wrap_angle,
 )
 from .kinematics import step
@@ -429,7 +429,7 @@ def _tracking_operation(
         for level in POWER_LEVEL
     )
     power_bin = _nearest_bin(power_values, desired_power)
-    return encode_op(power_bin, steer_bin), nearest
+    return make_op(power_bin, steer_bin), nearest
 
 
 def _noisy_operation(op: int, probability: float) -> int:
@@ -440,7 +440,7 @@ def _noisy_operation(op: int, probability: float) -> int:
         steer_bin = int(np.clip(steer_bin + np.random.choice((-1, 1)), 0, 8))
     else:
         power_bin = int(np.clip(power_bin + np.random.choice((-1, 1)), 0, 8))
-    return encode_op(power_bin, steer_bin)
+    return make_op(power_bin, steer_bin)
 
 
 def expert_drive(

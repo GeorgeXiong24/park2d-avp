@@ -14,7 +14,7 @@ from .common import (
     SUB_DT,
     State,
     Vehicle,
-    decode_op,
+    split_op,
     wrap_angle,
 )
 
@@ -31,7 +31,7 @@ def _validate(vehicle: Vehicle, state: State) -> None:
 
 def step(vehicle: Vehicle, state: State, op: int) -> tuple[State, float]:
     _validate(vehicle, state)
-    power_bin, steer_bin = decode_op(op)
+    power_bin, steer_bin = split_op(op)
     bearing = float(
         np.clip(
             state.bearing_deg + STEER_DELTA[steer_bin],

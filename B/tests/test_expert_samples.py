@@ -1,9 +1,11 @@
 import math
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 
-from B.common import Bay, Lot, State, Vehicle
+from B.common import Bay, Lot, MOTION_KEYS, State, Vehicle
 from B.expert import ExpertDependencies, expert_drive
 from B.samples import (
     SampleDependencies,
@@ -141,6 +143,11 @@ class ExpertTests(unittest.TestCase):
             batch.tokens_out[0, :operation_count],
         )
         self.assertEqual(batch.tokens_out[0, operation_count], 81)
+        with tempfile.TemporaryDirectory() as directory:
+            batch.save(directory)
+            with np.load(Path(directory) / "motion.npz") as archive:
+                self.assertEqual(set(archive.files), set(MOTION_KEYS))
+            self.assertTrue((Path(directory) / "motion_photo.npy").is_file())
 
     def test_select_sample_label_and_shapes(self):
         dependencies = SampleDependencies(

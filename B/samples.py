@@ -15,13 +15,13 @@ from .common import (
     IMG_W,
     MAX_BAYS,
     PAD,
-    PATCH,
     PHYS_DIM,
     SEQ_LEN,
     STATE_DIM,
     Lot,
     State,
     Vehicle,
+    bay_tensors,
     physics_vector,
     state_features,
 )
@@ -251,23 +251,7 @@ def build_motion_samples(
 
 
 def _bay_features(lot: Lot) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    features = np.zeros((MAX_BAYS, 4), dtype=np.float32)
-    patches = np.zeros(MAX_BAYS, dtype=np.int64)
-    mask = np.zeros(MAX_BAYS, dtype=np.float32)
-    for index, bay in enumerate(lot.bays[:MAX_BAYS]):
-        features[index] = (
-            bay.cx / 70.0,
-            bay.cy / 40.0,
-            math.cos(bay.entry_heading),
-            math.sin(bay.entry_heading),
-        )
-        col = int(round(bay.cx * 3.5)) + 4
-        row = IMG_H - 1 - (int(round(bay.cy * 3.5)) + 4)
-        col = int(np.clip(col, 0, IMG_W - 1))
-        row = int(np.clip(row, 0, IMG_H - 1))
-        patches[index] = (row // PATCH) * (IMG_W // PATCH) + col // PATCH
-        mask[index] = float(not bay.occupied)
-    return features, patches, mask
+    return bay_tensors(lot)
 
 
 def _bay_route_costs(
