@@ -7,12 +7,14 @@ from .common import Vehicle
 
 def build_vehicle() -> Vehicle:
     """Generate one reproducible vehicle using NumPy's current random state."""
+    # Sample body dimensions first; the length fraction drives several correlated parameters.
     length = float(np.random.uniform(3.8, 5.0))
     length_fraction = (length - 3.8) / 1.2
     width = float(np.clip(1.6 + 0.4 * length_fraction + np.random.normal(0, 0.06), 1.6, 2.0))
     powertrain = "electric" if np.random.random() < 0.4 else "petrol"
 
     mass = 1100.0 + 750.0 * length_fraction + float(np.random.normal(0, 70))
+    # Powertrain branches use distinct efficiency, accessory-load, and engine parameters.
     if powertrain == "electric":
         mass += 150.0
     mass = float(np.clip(mass, 1100.0, 2000.0))
@@ -42,6 +44,7 @@ def build_vehicle() -> Vehicle:
         eta_regen = 0.0
         p_aux = float(1300.0 * n_cyl * np.random.uniform(0.9, 1.1))
 
+    # Derive peak torque from power and rated angular speed to preserve the drivetrain invariant.
     p_max = float(np.clip(p_min + (250000.0 - p_min) * length_fraction + np.random.normal(0, 8000), p_min, 250000.0))
     tau_max = p_max / omega_rated
     return Vehicle(

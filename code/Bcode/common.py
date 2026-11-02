@@ -318,6 +318,7 @@ def validate_obstacle(obstacle: dict) -> None:
 
 
 def validate_lot(lot: "Lot") -> None:
+    # Enforce supported dimensions and prevent bay, obstacle, or entrance-clearance overlap.
     _within(lot.lot_length, LOT_LENGTH, "lot_length")
     _within(lot.lot_width, LOT_WIDTH, "lot_width")
     _within(lot.bay_length, BAY_LENGTH, "bay_length")
@@ -364,6 +365,7 @@ def validate_lot(lot: "Lot") -> None:
 
 
 def validate_vehicle(vehicle: "Vehicle") -> None:
+    # Check sampled physical ranges and drivetrain relationships before simulation uses the vehicle.
     _within(vehicle.length, VEHICLE_LENGTH, "length")
     _within(vehicle.width, VEHICLE_WIDTH, "width")
     _within(vehicle.mass, VEHICLE_MASS, "mass")
@@ -391,6 +393,7 @@ def validate_vehicle(vehicle: "Vehicle") -> None:
 
 @dataclass
 class Bay:
+    # Store one bay's center, orientation, and occupancy state.
     cx: float
     cy: float
     direct: int

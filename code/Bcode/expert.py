@@ -110,6 +110,7 @@ def _clearance(lot: Lot, x: float, y: float, blocked_bays: list[Bay]) -> float:
 
 
 def _make_grid(lot: Lot, vehicle: Vehicle, start: State, cell: float = 0.5) -> _Grid:
+    # Run weighted Dijkstra over free cells, penalizing narrow clearances and blocking diagonal corner cuts.
     nx = int(math.floor(lot.lot_length / cell))
     ny = int(math.floor(lot.lot_width / cell))
     xx, yy = np.meshgrid((np.arange(nx) + .5) * cell, (np.arange(ny) + .5) * cell)
@@ -258,6 +259,7 @@ def _route_is_clear(
     bay_index: int,
     initial: State,
 ) -> bool:
+    # Check waypoint poses with the environment's full-body collision rule before route execution.
     if not points:
         return False
     for index, (x, y) in enumerate(points):
@@ -310,6 +312,7 @@ def _tracking_operation(
     cursor: int,
     approach_index: int,
 ) -> tuple[int, int]:
+    # Use a speed-scaled lookahead for steering, then choose power from curvature and stopping distance.
     nearest = min(
         range(cursor, min(len(route), cursor + 40)),
         key=lambda index: (route[index][0] - state.x) ** 2 + (route[index][1] - state.y) ** 2,
@@ -368,6 +371,7 @@ def expert_drive(
     diagnostics: dict[str, str] | None = None,
     _planning: tuple[State, _Grid] | None = None,
 ) -> Episode | None:
+    # Try ranked candidate routes with closed-loop control and reject any swept transition that collides.
     def fail(reason: str) -> None:
         if diagnostics is not None:
             diagnostics["reason"] = reason
@@ -452,6 +456,7 @@ def evaluate_expert(
     progress=None,
 ) -> ExpertReport:
     """Measure expert success by vehicle size; intended for the 100-lot M2 run."""
+    # Re-seed each lot independently so runs are repeatable and failures remain attributable to a seed.
     if n_lots < 1:
         raise ValueError("n_lots must be at least 1")
     grouped = {name: _ResultCount() for name in ("small", "medium", "large")}

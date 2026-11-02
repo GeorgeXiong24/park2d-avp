@@ -5,6 +5,7 @@ import sys
 
 
 def prepare_dependencies():
+    # Add optional vendored dependency folders before importing project-specific modules.
     # Support local project dependencies; a regular virtual environment does not need this path.
     root = Path(__file__).resolve().parents[1]
     for folder in (root / '.deps', root / 'Ccode' / '.deps'):
@@ -13,6 +14,7 @@ def prepare_dependencies():
 
 
 def default_dependencies():
+    # Adapt A-role environment functions to the callback bundle used by B-role code.
     prepare_dependencies()
     from Acode import role_a
     from .samples import SampleDependencies

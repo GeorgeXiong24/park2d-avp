@@ -21,6 +21,7 @@ from .common import (
 
 
 def _validate(vehicle: Vehicle, state: State) -> None:
+    # Reject invalid physical parameters and state values before integrating motion.
     if vehicle.mass <= 0 or vehicle.wheelbase <= 0 or vehicle.mu <= 0:
         raise ValueError("Vehicle mass, wheelbase, and mu must be positive")
     if vehicle.c_rr < 0 or vehicle.eta_drive <= 0 or not 0 <= vehicle.eta_regen <= 1:
@@ -40,6 +41,7 @@ class MotionSegment:
 
 
 def step(vehicle: Vehicle, state: State, op: int, *, trace=None) -> tuple[State, float]:
+    # Apply one discrete control over fixed substeps and optionally retain arcs for collision checks.
     _validate(vehicle, state)
     power_bin, steer_bin = split_op(op)
     bearing = float(
@@ -75,6 +77,7 @@ def step(vehicle: Vehicle, state: State, op: int, *, trace=None) -> tuple[State,
 
 
 def _force(vehicle: Vehicle, speed: float, power_bin: int) -> float:
+    # Cap commanded force by both powertrain torque and available tire traction.
     power = P_REF_PER_KG * vehicle.mass * POWER_LEVEL[power_bin]
     power = min(power, vehicle.p_max)
     force_up = min(
@@ -118,6 +121,7 @@ def _longitudinal_substep(
 
 
 def power_curve(vehicle: Vehicle, v: float) -> float:
+    # Return the maximum usable power at this speed under the traction limit.
     if not math.isfinite(v) or v < 0:
         raise ValueError("Speed must be finite and non-negative")
     force_up = min(

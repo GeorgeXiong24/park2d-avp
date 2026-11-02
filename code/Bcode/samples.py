@@ -134,6 +134,7 @@ def _episode_rows(
     rows: list[tuple[Lot, Vehicle, int, Episode, int, bool]],
     deps: SampleDependencies,
 ) -> MotionBatch:
+    # Convert successful episodes into padded model inputs, targets, state features, and energy estimates.
     count = len(rows)
     photo = np.empty((count, 3, IMG_H, IMG_W), dtype=np.uint8)
     physics = np.empty((count, PHYS_DIM), dtype=np.float32)
@@ -180,6 +181,7 @@ def _episode_rows(
 def _motion_seed_worker(
     arguments: tuple[int, bool, SampleDependencies],
 ) -> tuple[Lot, Vehicle, int, Episode, int, bool] | None:
+    # Generate one deterministic lot and try a few empty bays until an expert episode succeeds.
     seed, noisy, deps = arguments
     np.random.seed(seed)
     lot = deps.build_lot()
@@ -244,6 +246,7 @@ def build_motion_samples(
     max_seed_attempts: int | None = None,
     workers: int | None = None,
 ) -> MotionBatch:
+    # Balance clean and perturbed demonstrations, then serialize the assembled motion batch if requested.
     if n_episodes < 1:
         raise ValueError("n_episodes must be at least 1")
     if workers is not None and workers < 1:
@@ -301,6 +304,7 @@ def _bay_route_costs(
     deps: SampleDependencies,
     grid: _Grid | None = None,
 ) -> np.ndarray:
+    # Use grid reachability as a cheap filter before running expert parking plans for individual bays.
     if grid is None:
         initial = deps.initial_state(lot, vehicle)
         grid = _make_grid(lot, vehicle, initial)
@@ -327,6 +331,7 @@ def _bay_route_costs(
 def _select_seed_worker(
     arguments: tuple[int, SampleDependencies],
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, int] | None:
+    # Score reachable target bays by expert energy and retain the rendered lot plus its feature tensors.
     seed, deps = arguments
     np.random.seed(seed)
     lot = deps.build_lot()
@@ -375,6 +380,7 @@ def build_select_samples(
     max_seed_attempts: int | None = None,
     workers: int | None = None,
 ) -> SelectBatch:
+    # Collect valid lots in seed order and label each with the minimum finite expert energy cost.
     if n_lots < 1:
         raise ValueError("n_lots must be at least 1")
     if workers is not None and workers < 1:

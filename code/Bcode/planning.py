@@ -8,6 +8,7 @@ from .common import State, wrap_angle
 
 
 def candidate_paths(grid, vehicle, bay, deps, bay_index, initial, limit=8):
+    # Combine a reachable grid prefix with collision-checked terminal parking maneuvers.
     from .expert import (_arc_displacement, _densify, _line_is_free,
                          _route_is_clear, _simplify_grid_path)
 
@@ -62,6 +63,7 @@ def candidate_paths(grid, vehicle, bay, deps, bay_index, initial, limit=8):
                         cost = float(grid.costs[anchor]) + math.sqrt(distance2[local]) + lead + arc_length + final_straight
                         geometry_candidates.append((cost, anchor, pre, suffix, goal_heading))
 
+    # Rank valid terminal shapes before constructing and checking their complete routes.
     geometry_candidates.sort(key=lambda item: item[0])
     results = []
     signatures = set()
