@@ -1,0 +1,163 @@
+{
+  "purpose": "Exact audited compatibility anchors for non-semantic source updates; changed collision, layout, physics or policy rules are fingerprinted normally.",
+  "sources": {
+    "GUI.py": {
+      "original": "11c533e223857fcf10b09d83701088b8296211e9940db2679096f24715756c46",
+      "english": "9c319c43129cc4afc5615e339fdfd31f5153e7ca120719db8b0aad821b741d6e"
+    },
+    "main.py": {
+      "original": "455c115e1f52fcd3612c613a7202f2e83acd2dfa79b9b0167267029ba736194e",
+      "english": "6db147b98cf85c9051849268c6986cce19c03ca72b42b45e5267ea46c083e665"
+    },
+    "training_dataset_gen.py": {
+      "original": "dd761f8a14acdef9ca4165d9594c39c4bb5420cc5801b881df683266ffa2c999",
+      "english": "621f57931e9ef37804c6b74c2d1c75852744df7aa85b2c38a7bf94529ba8d6c7"
+    },
+    "Acode/role_a.py": {
+      "original": "16cbe68badb630249396631d24ac2304104868385f18e1df7c23214d716ddd57",
+      "english": "87f1864e490ebbcd3adb7d0a3077bee86610d187b12fbd99cf3abf4cf691da88"
+    },
+    "Bcode/common.py": {
+      "original": "083a5905112934e41b7e8738c93de2d0d14880d3207cc7c78d6f417248e084ae",
+      "english": "571bab228154dbbb46b2d2d3cf1db1645c03d54fe4312e479704cb5ca2ea5b8a"
+    },
+    "Bcode/evaluate.py": {
+      "original": "f40e135f46d396c3843d7d0e7c3611282c7d79bb4be3667d787a37953198837a",
+      "english": "0665f754369c9a50cfa008d2d8a46971ae55803cca67937d751c4ababbcd9d22"
+    },
+    "Bcode/expert.py": {
+      "original": "6c48edf9d7b5f8e67295a88fbeeadbd0891256ed31f9071b26c6585e10a2320e",
+      "english": "f43ad4b33dc279471c7a25317ba36ea956decd4cf70a70d44f1ab2eb4843fb41"
+    },
+    "Bcode/integration.py": {
+      "original": "b78135df6614623159eb23bbeb1daa7cdf2a023c4d42d1f33f99e9c0f17f1fd4",
+      "english": "58b35053aa1bb5c5cd64cc8fb9da115463d097c013d06fc1a79bf478c348f490"
+    },
+    "Bcode/kinematics.py": {
+      "original": "69b75f114b80597fbaccbb72ca0ed11f121c983aee9591c289fb1d9dae632945",
+      "english": "bab81045459b9a5fd13500e0a7bcf1a26dcdb1df43bb10c50f9543b76993ca69"
+    },
+    "Bcode/planning.py": {
+      "original": "21a8cde64c77d3addd77aaf8c2bc3727a72df4c69e28a79245d68a34804143b4",
+      "english": "f0277b481390174af85cb76944e47ea731083a2780dc88f303ab5fae98447feb"
+    },
+    "Bcode/samples.py": {
+      "original": "a33c251a4dd93137645c9a479245b6a0629acf0fe7052e80782695f7a0478a9e",
+      "english": "56a661bbf10da37d4f82e008a54eca32d47dbe8130fc45103b85d8bc41fb5925"
+    },
+    "Bcode/vehicle.py": {
+      "original": "b2f1086e4fbb3b43fadfa5d8bc56733a63d77f2754e4ea567c328de0f8d884e8",
+      "english": "b2f1086e4fbb3b43fadfa5d8bc56733a63d77f2754e4ea567c328de0f8d884e8"
+    },
+    "Bcode/__init__.py": {
+      "original": "507e37bf871d016998b6268dddbe3f52fc3ca74c19cc91cc766f11a774a4456f",
+      "english": "507e37bf871d016998b6268dddbe3f52fc3ca74c19cc91cc766f11a774a4456f"
+    },
+    "Ccode/avp/checkpoints.py": {
+      "original": "ae187af6d6874ebea5be3c3f7aebb66e69ff05487354493e0120d0868e816497",
+      "english": "2578e031b645e30d182c4b50dbe2be98f9f06a3f2e1af655cc9bbc33b6ae918d"
+    },
+    "Ccode/avp/cli.py": {
+      "original": "5c863023ebae2860611af9c171f75825ace4d497ad563169b56c0a69907911cf",
+      "english": "6ea845ea27fe236c01852b1d76b2bd16ec2d8941c2ff3480c579a21215116918"
+    },
+    "Ccode/avp/common.py": {
+      "original": "d5696a35772ab1aaabfc19dbfe0577b231aa7ead24b286afea11746f6e7135c1",
+      "english": "12c46b8c4d454d5834cc42d9540d62fe9f6e3912a4a4fca9c485e775d5cb0a84"
+    },
+    "Ccode/avp/datasets.py": {
+      "original": "2c882ab43f0220a91d64f582dc809f33482b02e917b3343f28010371b2a14f67",
+      "english": "314d80cd2e7315480724ab86195c6ba614672e63c8ca4acf1ba6111db56e5af2"
+    },
+    "Ccode/avp/dataset_gen.py": {
+      "original": "a2ffb92796aef1181204b2c39328b799642d64513f634c3de6c4de852d772c5a",
+      "english": "a0c1b575ed9ebae0262b61404fc6d09433f20f3b84b912364b9c72a6483a1009"
+    },
+    "Ccode/avp/demo.py": {
+      "original": "11acf73b94726e6bafa6e218a01b05b5a94c0cb90d237aebe9d795d224e531d5",
+      "english": "5ee3b5a18e5d5cbc952effe31016f849601ba2587ecd602b84722d6884ae4bf3"
+    },
+    "Ccode/avp/drive_net.py": {
+      "original": "06554f6d46493d404fc40e77b3d1ae8b38cc9ae0f1ec83bf7e9ee2fb19e99398",
+      "english": "50356ecaf41255725190f2ad21bffb200bbfd3bf12834fa2b7471877df80c66b"
+    },
+    "Ccode/avp/env.py": {
+      "original": "31a6a93c1cfa8429fcf51a7b68f998ae5dfe749cf85629539a2e8c5049200157",
+      "english": "acf25490c5c3abd65cbdc70b23bd5939534186d45baa09c84b49d454a83f96a5"
+    },
+    "Ccode/avp/environment_version.py": {
+      "original": "77912448a6ee88208479c19e1f5731bbea046560e6617de0d8464aeda1bef3ec",
+      "english": "46f092c62b28c2a81b2d7f9869df68a3c0f10668e16714ade45dafaa80a1b2be"
+    },
+    "Ccode/avp/gui.py": {
+      "original": "7a637d41d3cb9a40973434dead76c9c839dbf1b0d403a2f7cf22ae13494f7c44",
+      "english": "00d03de1cde8480ff55c031b0da133026c39b1706bd83847488cc0b4e155b808"
+    },
+    "Ccode/avp/gui_jobs.py": {
+      "original": "433d582379dea3c8d41593a4311afcee06638fb09defa9ba6b42b767f197a56c",
+      "english": "5913681769b97171fe38d36a9c4c7f2e9684e996609d7fcd7863bde059a4bb30"
+    },
+    "Ccode/avp/run.py": {
+      "original": "3807218841837c0c84da8d643bc6612f44b32eb3ec5daf333ae1ab84bfec950d",
+      "english": "31bd20b2aac8cb1bfdeca63e85945c6b0de2ca836bd3a7bc454a13a8fb31ebbc"
+    },
+    "Ccode/avp/scenes.py": {
+      "original": "dc6b40fb65b84bf32fa7b0ecce1700c4869eccb12e139c2c90cc7221e7876575",
+      "english": "4260029d7458a676e731867e66e1c4439bf2dfd716ea309d87a42be3858c9f5e"
+    },
+    "Ccode/avp/select_net.py": {
+      "original": "b9744eeb3d4a2c56d127148e0892b029ceca96334998a53c53872a411cd41897",
+      "english": "2e2a0856cae7c89ad2f4c6c61499a4b19d390db20992e2b392d03f7bf1bd36ed"
+    },
+    "Ccode/avp/simulation.py": {
+      "original": "6a365b1cdfb0da95501a0c2922a482beb375103f900dcea53d95c7d5eee28b37",
+      "english": "cd31ad04a0bf8077ec8b9fae3cfa8f43b4dd74c3ed53e7ee43a3cc56646e6369"
+    },
+    "Ccode/avp/tasks.py": {
+      "original": "b910dccc8a57b4104b6b41b279a39c1093b96811bead15a08e3fcd3c6839b558",
+      "english": "67a18b006eee06bd715760ba7a3117e8ac6b94108e834ca4fd668c5eda854e9d"
+    },
+    "Ccode/avp/training.py": {
+      "original": "45ca68de6da757006204ccd9eeaa7b6b7508550b0c9fd5cbbf0dd3ef01c7fe1f",
+      "english": "cf953f1c584bbd2e5ea104755c520cd21e36fafe9c5c512108dc02537ab0e71a"
+    },
+    "Ccode/avp/vit.py": {
+      "original": "bb32992e34f9e4414ad6d263fca3e711bed09b95d13b6299886a0ed026f46e5e",
+      "english": "d21fd16ff988812cb1f39df4f5a4eba0f927a7ea4583a5aaad32e995865836db"
+    },
+    "Ccode/avp/__init__.py": {
+      "original": "f2a74799f9bb22fef052e40dfd5cc0e26e8afb172ab00f9349a328b2f6167fa5",
+      "english": "f1cdf118024f6104b4d2c94fc1016b5ad26cb78036b599b120e6b5fe725b721c"
+    },
+    "Ccode/avp/__main__.py": {
+      "original": "d5b0c1360964889a616ba448e7b65f5a9832ef4804ff0bcc7aca1e84697fdea2",
+      "english": "d5b0c1360964889a616ba448e7b65f5a9832ef4804ff0bcc7aca1e84697fdea2"
+    }
+  },
+  "environments": {
+    "real": {
+      "original_id": "46aa5c38a190d49055789796d07dc0131f28b4d28ff793dde663cba8e282d441",
+      "english_sources": {
+        "Bcode/common.py": "b20bf3c2da8f691fea59f41ae4732feb134ad4c39016455df9911666801cdbbc",
+        "Bcode/kinematics.py": "c3c4c776bfc558cd4fced6ab77dd2b8d68d99f9d8d38aa5619760902601d9b6d",
+        "Ccode/avp/drive_net.py": "50356ecaf41255725190f2ad21bffb200bbfd3bf12834fa2b7471877df80c66b",
+        "Ccode/avp/common.py": "12c46b8c4d454d5834cc42d9540d62fe9f6e3912a4a4fca9c485e775d5cb0a84",
+        "Ccode/avp/env.py": "261f37250a2dcae5931b1150dd9faa7a5d70e9e714730a490b51306d39bbce12",
+        "Ccode/avp/vit.py": "d21fd16ff988812cb1f39df4f5a4eba0f927a7ea4583a5aaad32e995865836db",
+        "Acode/role_a.py": "b3d69e1f852734847f86ae5925b10624d79f742295d86b4580446fbdc98260f3",
+        "Bcode/vehicle.py": "b2f1086e4fbb3b43fadfa5d8bc56733a63d77f2754e4ea567c328de0f8d884e8"
+      }
+    }
+  },
+  "audit": {
+    "collision_version": 2,
+    "equivalence_checks": [
+      "CPU and XPU cached/batched inference produces identical rollouts",
+      "Scene cache produces identical per-seed arrays and serialized geometry",
+      "Per-run checkpoint paths, counters and retention only; model architecture, losses, sampling, geometry and physics unchanged",
+      "PPO is a separate training module; driving inference and raw scene generation remain unchanged, legacy weights add only optional checkpoint metadata",
+      "PPO v2 changes training rewards, sampling, validation and batched collection only; actor inference and physics unchanged. Motion data validation streams shards; dataset schema unchanged."
+    ],
+    "scope": "Audited inference, raw scene generation and physics remain compatible; training metadata and acceptance guards are optional. Learned PPO actor changes invalidate policy-bound labels normally."
+  }
+}

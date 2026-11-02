@@ -1,0 +1,9 @@
+# Tested on Windows x64 / Python 3.13.0.
+# Standard-library modules (dataclasses, concurrent.futures, etc.) require no pip package.
+# GUI uses the Python distribution's tkinter/ttk; Pillow supplies ImageTk. No Qt dependency.
+--extra-index-url https://download.pytorch.org/whl/xpu
+numpy==2.4.2
+torch==2.10.0+xpu
+shapely==2.2.0
+matplotlib==3.10.8
+pillow==12.1.1

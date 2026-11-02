@@ -1,0 +1,11 @@
+.venv/
+.deps/
+__pycache__/
+*.py[cod]
+.test-*/
+Ccode/data/
+Ccode/models/
+Ccode/outputs/
+training_datasets/
+Bcode/data/
+outputs/
